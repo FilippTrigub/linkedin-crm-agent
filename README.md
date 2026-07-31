@@ -33,6 +33,14 @@ Copy `.env.example` to `.env`, set `VOYAGE_API_KEY`, and run:
 .venv/bin/python _scripts/search_crm.py 'people interested in AI partnerships' --semantic --db data/crm.db
 ```
 
+## Profession network export
+
+```bash
+.venv/bin/python _scripts/export_profession_graph.py --db data/crm.db
+```
+
+The graph groups contacts using the existing `role_function` enrichment taxonomy, falls back to deterministic title matching, and links profession groups that share current companies. The generated `exports/profession-network.html` file is ignored by Git.
+
 ## Backup and agent access
 
 ```bash
