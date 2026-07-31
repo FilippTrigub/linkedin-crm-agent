@@ -1,6 +1,6 @@
 # LinkedIn CRM Agent
 
-Convert your own LinkedIn data export into a local Turso CRM that can be searched by humans or agents. The base import and keyword search are local and require no API key. Enrichment and Voyage embeddings are optional.
+Convert your own LinkedIn data export into a local Turso CRM that can be searched by humans or agents. The base import and keyword search are local and require no API key. Voyage embeddings are optional.
 
 ## Privacy boundary
 
@@ -20,7 +20,7 @@ uv pip install --python .venv/bin/python -e '.[test]'
 .venv/bin/python _scripts/search_crm.py 'founder in artificial intelligence' --db data/crm.db
 ```
 
-LinkedIn's `Connections.csv` is required. `Invitations.csv` and `messages.csv` are imported when present. The importer understands the notes preamble in standard LinkedIn exports.
+LinkedIn's `Connections.csv` is required. `Invitations.csv` and `messages.csv` are imported when present. The importer understands the notes preamble in standard LinkedIn exports. Rows without a usable name are reported as invalid and skipped.
 
 Imports are content-addressed and idempotent: repeating the same export does not create duplicate records. A new export is recorded as a separate import run.
 
