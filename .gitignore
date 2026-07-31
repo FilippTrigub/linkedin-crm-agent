@@ -1,0 +1,15 @@
+data/
+backups/
+*.db
+*.db-*
+*.tshm
+*.sql.gz
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/

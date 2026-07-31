@@ -1,0 +1,21 @@
+[project]
+name = "linkedin-crm-agent"
+version = "0.1.0"
+description = "Local-first LinkedIn export to Turso CRM pipeline for agents"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { file = "LICENSE" }
+dependencies = ["pyturso", "voyageai"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+crm-import-linkedin = "_scripts.migrate_crm:main"
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
